@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pro ženu, na kterou se nezapomíná ✨🌹</title>
+    <!-- Tailwind CSS pro responzivní rozvržení -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond a Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            /* Hluboká sametová vínově-purpurová a půlnoční červeň */
+            background: radial-gradient(circle at 50% 18%, #450a1e 0%, #2d0a18 48%, #1a050d 100%);
+            color: #fffbeb;
+        }
+
+        .font-serif-title {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Sametová karta se zlatým lemem */
+        .velvet-card {
+            background: linear-gradient(160deg, rgba(69, 10, 30, 0.78) 0%, rgba(26, 5, 13, 0.88) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(251, 191, 36, 0.32);
+            box-shadow:
+                0 25px 65px rgba(0, 0, 0, 0.65),
+                0 0 35px rgba(245, 158, 11, 0.08),
+                inset 0 1px 0 rgba(255, 251, 235, 0.22);
+        }
+
+        /* Zlaté tlačítko */
+        .gold-btn {
+            background: linear-gradient(135deg, #fde68a 0%, #fbbf24 50%, #f59e0b 100%);
+            color: #1a050d;
+            box-shadow: 0 10px 28px rgba(245, 158, 11, 0.35);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+        }
+
+        .gold-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 34px rgba(251, 191, 36, 0.48);
+            filter: brightness(1.04);
+        }
+
+        .gold-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Animace vstupu karet */
+        @keyframes velvetEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.97);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .anim-enter {
+            animation: velvetEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Tanec plamene ohně */
+        @keyframes fireDance {
+            0%, 100% {
+                transform: scale(1) rotate(-1.5deg);
+                filter: drop-shadow(0 0 16px rgba(251, 191, 36, 0.85));
+            }
+            35% {
+                transform: scale(1.06, 0.96) rotate(2deg);
+                filter: drop-shadow(0 0 24px rgba(245, 158, 11, 0.95));
+            }
+            70% {
+                transform: scale(0.96, 1.07) rotate(-2deg);
+                filter: drop-shadow(0 0 20px rgba(239, 68, 68, 0.85));
+            }
+        }
+
+        .flame-dance {
+            transform-origin: 50% 88%;
+            animation: fireDance 1.8s ease-in-out infinite;
+        }
+
+        /* Vznášející se lístky růží v kroku 2 */
+        @keyframes petalBob {
+            0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+            50% { transform: translate(8px, -14px) rotate(8deg); }
+        }
+
+        .rose-petal-target {
+            animation: petalBob 3.4s ease-in-out infinite;
+            transition: transform 0.3s ease, opacity 0.35s ease;
+        }
+
+        .rose-petal-target:active {
+            transform: scale(0.88);
+        }
+
+        /* Vibrace zlaté struny v kroku 3 */
+        @keyframes stringPluck {
+            0% { transform: translateY(0); }
+            15% { transform: translateY(-5px); }
+            30% { transform: translateY(4px); }
+            45% { transform: translateY(-3px); }
+            65% { transform: translateY(2px); }
+            85% { transform: translateY(-1px); }
+            100% { transform: translateY(0); }
+        }
+
+        .string-vibrating {
+            animation: stringPluck 0.55s ease-out;
+        }
+
+        /* Odpovědi v závěru */
+        .reply-card {
+            background: rgba(255, 251, 235, 0.05);
+            border: 1px solid rgba(251, 191, 36, 0.24);
+            transition: all 0.25s ease;
+        }
+
+        .reply-card:hover {
+            background: rgba(251, 191, 36, 0.14);
+            border-color: rgba(251, 191, 36, 0.6);
+            transform: translateY(-1px);
+        }
+
+        .reply-card.selected {
+            background: rgba(251, 191, 36, 0.22);
+            border-color: #fbbf24;
+            box-shadow: 0 10px 28px rgba(245, 158, 11, 0.25);
+        }
+    </style>
+</head>
+<body class="relative flex flex-col justify-between p-4 sm:p-6">
+
+    <!-- Celoobrazovkové plátno pro zlaté jiskry, okvětní lístky a finální ohňostroj -->
+    <canvas id="fxCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+    <!-- Horní lišta s ukazatelem cesty a tlačítkem hudby -->
+    <header class="relative z-30 w-full max-w-xl mx-auto flex items-center justify-between gap-3 pt-1">
+        <div class="velvet-card px-4 py-2 rounded-full flex items-center gap-2.5 text-xs sm:text-sm text-amber-200">
+            <span>🌹</span>
+            <span id="navLabel" class="font-medium">Pro tebe</span>
+            <div class="flex items-center gap-1.5 ml-1">
+                <span class="w-2 h-2 rounded-full bg-amber-300/30 transition-all" data-step-dot="1"></span>
+                <span class="w-2 h-2 rounded-full bg-amber-300/30 transition-all" data-step-dot="2"></span>
+                <span class="w-2 h-2 rounded-full bg-amber-300/30 transition-all" data-step-dot="3"></span>
+                <span class="w-2 h-2 rounded-full bg-amber-300/30 transition-all" data-step-dot="4"></span>
+            </div>
+        </div>
+
+        <button type="button" onclick="toggleMusic()" id="musicToggleBtn"
+            class="velvet-card px-3.5 py-2 rounded-full text-xs sm:text-sm text-amber-100 hover:text-amber-300 cursor-pointer transition flex items-center gap-1.5">
+            <span>🎻</span>
+            <span id="musicBtnText">Melodie: zapnutá</span>
+        </button>
+    </header>
+
+    <!-- Hlavní herní sekce -->
+    <main class="relative z-20 w-full max-w-xl mx-auto my-auto py-4">
+
+        <!-- 0. ÚVODNÍ OBRAZOVKA -->
+        <section id="screenIntro" class="velvet-card rounded-3xl p-7 sm:p-10 text-center anim-enter">
+            <!-- Zlatý ornament se srdcem a rudou růží -->
+            <div class="w-24 h-24 mx-auto mb-5 rounded-full bg-amber-400/10 border border-amber-300/35 flex items-center justify-center shadow-inner">
+                <svg viewBox="0 0 100 100" class="w-16 h-16">
+                    <defs>
+                        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#fde68a"/>
+                            <stop offset="50%" stop-color="#fbbf24"/>
+                            <stop offset="100%" stop-color="#d97706"/>
+                        </linearGradient>
+                        <radialGradient id="roseGrad" cx="40%" cy="35%" r="65%">
+                            <stop offset="0%" stop-color="#fb7185"/>
+                            <stop offset="55%" stop-color="#e11d48"/>
+                            <stop offset="100%" stop-color="#881337"/>
+                        </radialGradient>
+                    </defs>
+                    <!-- Vnější zlatý vavřínový kruh -->
+                    <circle cx="50" cy="50" r="42" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                    <!-- Zlaté srdce -->
+                    <path d="M50 78 C50 78 20 58 20 38 C20 26 30 20 39 20 C45 20 48 24 50 28 C52 24 55 20 61 20 C70 20 80 26 80 38 C80 58 50 78 50 78 Z"
+                          fill="rgba(251, 191, 36, 0.14)" stroke="url(#goldGrad)" stroke-width="2.5"/>
+                    <!-- Rudá růže uprostřed -->
+                    <circle cx="50" cy="46" r="13" fill="url(#roseGrad)"/>
+                    <path d="M43 44 C46 39 54 39 57 44 C59 49 54 54 50 54 C46 54 41 49 43 44 Z" fill="none" stroke="#fecdd3" stroke-width="1.4"/>
+                    <path d="M47 45 C49 43 52 44 52 47 C51 49 48 49 47 47 Z" fill="#fff1f2" opacity="0.75"/>
+                </svg>
+            </div>
+
+            <p class="text-xs uppercase tracking-[0.24em] text-amber-300/90 mb-2">
+                Od srdce • S úctou a radostí
+            </p>
+
+            <h1 class="font-serif-title text-4xl sm:text-5xl font-bold text-amber-50 leading-tight mb-4">
+                Pro ženu, na kterou se nezapomíná
+            </h1>
+
+            <p class="text-sm sm:text-base text-amber-100/90 leading-relaxed mb-8 max-w-md mx-auto">
+                Žádné dlouhé řeči na papíře. Připravil jsem pro tebe malou cestu o 4 krocích, s úctou, od srdce a s přáním vykouzlit ti dnes velký úsměv.
+            </p>
+
+            <button type="button" onclick="startJourney()"
+                class="gold-btn w-full sm:w-auto px-10 py-4 rounded-2xl font-bold text-base sm:text-lg cursor-pointer">
+                Otevřít ✨
+            </button>
+        </section>
+
+        <!-- 1. KROK: ROZSVIŤ OHEŇ VZPOMÍNEK -->
+        <section id="screenStep1" class="hidden velvet-card rounded-3xl p-6 sm:p-9 text-center anim-enter">
+            <p class="text-xs uppercase tracking-[0.22em] text-amber-300/90 mb-1">Krok 1 ze 4 • Teplo a život</p>
+            <h2 class="font-serif-title text-3xl sm:text-4xl font-bold text-amber-50 mb-2">
+                Rozsviť oheň vzpomínek
+            </h2>
+            <p id="fireHint" class="text-xs sm:text-sm text-amber-100/80 mb-5">
+                Klepni 3× na křesadlo uprostřed kruhu, ať vyletí zlaté jiskry a rozhoří se oheň.
+            </p>
+
+            <!-- Interaktivní večerní ohniště -->
+            <button type="button" onclick="strikeFire(event)" id="fireCircleBtn"
+                class="relative mx-auto w-56 h-56 sm:w-64 sm:h-64 rounded-full bg-gradient-to-b from-amber-500/10 to-rose-950/70 border border-amber-300/35 flex flex-col items-center justify-center cursor-pointer transition hover:border-amber-300/70 shadow-2xl">
+
+                <svg viewBox="0 0 160 160" class="w-44 h-44 sm:w-48 sm:h-48 overflow-visible">
+                    <!-- Záře ohně na zemi -->
+                    <ellipse id="fireGlow" cx="80" cy="126" rx="48" ry="14" fill="rgba(251, 191, 36, 0.12)" />
+
+                    <!-- Plamen (zvětšuje se s každým klepnutím) -->
+                    <g id="fireFlamesGroup" class="flame-dance" style="opacity: 0.25; transform: scale(0.55);">
+                        <!-- Vnější rubínovo-oranžový plamen -->
+                        <path d="M80 28 C105 62, 114 86, 80 116 C46 86, 55 62, 80 28 Z" fill="#f59e0b"/>
+                        <!-- Střední zlatý plamen -->
+                        <path d="M80 46 C97 70, 102 88, 80 112 C58 88, 63 70, 80 46 Z" fill="#fbbf24"/>
+                        <!-- Vnitřní jasné jádro -->
+                        <path d="M80 68 C90 82, 92 94, 80 108 C68 94, 70 82, 80 68 Z" fill="#fffbeb"/>
+                    </g>
+
+                    <!-- Polena dřeva -->
+                    <rect x="44" y="114" width="72" height="12" rx="6" fill="#5c2b1e" stroke="#92400e" stroke-width="1.5" transform="rotate(16 80 120)"/>
+                    <rect x="44" y="114" width="72" height="12" rx="6" fill="#451a03" stroke="#92400e" stroke-width="1.5" transform="rotate(-16 80 120)"/>
+                </svg>
+
+                <span id="fireCounterBadge" class="mt-1 px-3.5 py-1 rounded-full bg-amber-300/15 border border-amber-300/30 text-xs font-semibold text-amber-200">
+                    Křesnutí: 0 / 3 🔥
+                </span>
+            </button>
+
+            <!-- Odemčený 1. vzkaz -->
+            <div id="step1Reveal" class="hidden mt-6 rounded-2xl bg-black/30 border border-amber-300/30 p-5 anim-enter">
+                <p class="font-serif-title text-xl sm:text-2xl italic text-amber-100 leading-relaxed">
+                    „Když jsi vešla do místnosti, všechno najednou ožilo. Tvůj smích, tvoje srdce a to, jak naplno umíš žít, mi zůstalo v paměti víc než cokoliv jiného.“
+                </p>
+                <button type="button" onclick="goStep(2)"
+                    class="gold-btn mt-5 w-full py-3.5 rounded-2xl font-bold text-sm sm:text-base cursor-pointer">
+                    Pokračovat k rudým růžím →
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. KROK: POSBÍREJ 4 LÍSTKY RUDÉ RŮŽE -->
+        <section id="screenStep2" class="hidden velvet-card rounded-3xl p-6 sm:p-9 text-center anim-enter">
+            <p class="text-xs uppercase tracking-[0.22em] text-amber-300/90 mb-1">Krok 2 ze 4 • Úcta a hrdost</p>
+            <h2 class="font-serif-title text-3xl sm:text-4xl font-bold text-amber-50 mb-2">
+                Posbírej 4 lístky rudé růže
+            </h2>
+            <p class="text-xs sm:text-sm text-amber-100/80 mb-5">
+                Klepni na každý ze 4 zářících okvětních lístků, promění se ve zlaté jiskry a odhalí celý vzkaz.
+            </p>
+
+            <!-- Plocha se 4 lístky růže -->
+            <div id="petalsArena" class="relative w-full h-56 sm:h-60 rounded-2xl bg-black/25 border border-amber-300/20 overflow-hidden mb-5">
+                <!-- 4 interaktivní okvětní lístky se zlatým lemem -->
+                <button type="button" onclick="collectRosePetal(0, this, event)" style="left: 12%; top: 16%; animation-delay: 0s;"
+                    class="rose-petal-target absolute w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center cursor-pointer" aria-label="Sebrat 1. lístek růže">
+                    <svg viewBox="0 0 80 80" class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_0_14px_rgba(244,63,94,0.75)]">
+                        <path d="M40 10 C62 18, 70 44, 40 70 C10 44, 18 18, 40 10 Z" fill="#e11d48" stroke="#fbbf24" stroke-width="2.5"/>
+                        <path d="M40 16 C48 32, 48 48, 40 64" fill="none" stroke="#fecdd3" stroke-width="1.2" opacity="0.6"/>
+                    </svg>
+                </button>
+
+                <button type="button" onclick="collectRosePetal(1, this, event)" style="right: 12%; top: 14%; animation-delay: -0.9s;"
+                    class="rose-petal-target absolute w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center cursor-pointer" aria-label="Sebrat 2. lístek růže">
+                    <svg viewBox="0 0 80 80" class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_0_14px_rgba(244,63,94,0.75)]">
+                        <path d="M40 10 C62 18, 70 44, 40 70 C10 44, 18 18, 40 10 Z" fill="#be123c" stroke="#fbbf24" stroke-width="2.5" transform="rotate(24 40 40)"/>
+                        <path d="M40 16 C48 32, 48 48, 40 64" fill="none" stroke="#fecdd3" stroke-width="1.2" opacity="0.6" transform="rotate(24 40 40)"/>
+                    </svg>
+                </button>
+
+                <button type="button" onclick="collectRosePetal(2, this, event)" style="left: 18%; bottom: 12%; animation-delay: -1.7s;"
+                    class="rose-petal-target absolute w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center cursor-pointer" aria-label="Sebrat 3. lístek růže">
+                    <svg viewBox="0 0 80 80" class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_0_14px_rgba(244,63,94,0.75)]">
+                        <path d="M40 10 C62 18, 70 44, 40 70 C10 44, 18 18, 40 10 Z" fill="#e11d48" stroke="#fbbf24" stroke-width="2.5" transform="rotate(-22 40 40)"/>
+                        <path d="M40 16 C48 32, 48 48, 40 64" fill="none" stroke="#fecdd3" stroke-width="1.2" opacity="0.6" transform="rotate(-22 40 40)"/>
+                    </svg>
+                </button>
+
+                <button type="button" onclick="collectRosePetal(3, this, event)" style="right: 16%; bottom: 14%; animation-delay: -2.4s;"
+                    class="rose-petal-target absolute w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center cursor-pointer" aria-label="Sebrat 4. lístek růže">
+                    <svg viewBox="0 0 80 80" class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_0_14px_rgba(244,63,94,0.75)]">
+                        <path d="M40 10 C62 18, 70 44, 40 70 C10 44, 18 18, 40 10 Z" fill="#9f1239" stroke="#fbbf24" stroke-width="2.5" transform="rotate(14 40 40)"/>
+                        <path d="M40 16 C48 32, 48 48, 40 64" fill="none" stroke="#fecdd3" stroke-width="1.2" opacity="0.6" transform="rotate(14 40 40)"/>
+                    </svg>
+                </button>
+
+                <!-- Počítadlo uprostřed -->
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <span id="petalCountLabel" class="px-3.5 py-1 rounded-full bg-black/45 border border-amber-300/25 text-xs text-amber-200 font-medium">
+                        Posbíráno: 0 / 4 🌹
+                    </span>
+                </div>
+            </div>
+
+            <!-- Postupně skládaná věta -->
+            <div class="rounded-2xl bg-black/30 border border-amber-300/25 p-5 min-h-[112px] flex items-center justify-center">
+                <p id="roseSentenceText" class="font-serif-title text-xl sm:text-2xl italic text-amber-100 leading-relaxed">
+                    Dotkni se prvního lístku růže…
+                </p>
+            </div>
+
+            <button id="btnStep2Continue" type="button" onclick="goStep(3)"
+                class="hidden gold-btn mt-5 w-full py-3.5 rounded-2xl font-bold text-sm sm:text-base cursor-pointer anim-enter">
+                Pokračovat ke strunám srdce →
+            </button>
+        </section>
+
+        <!-- 3. KROK: ROZEZVUČ STRUNY SRDCE -->
+        <section id="screenStep3" class="hidden velvet-card rounded-3xl p-6 sm:p-9 text-center anim-enter">
+            <p class="text-xs uppercase tracking-[0.22em] text-amber-300/90 mb-1">Krok 3 ze 4 • Hudba a duše</p>
+            <h2 class="font-serif-title text-3xl sm:text-4xl font-bold text-amber-50 mb-2">
+                Rozezvuč struny srdce
+            </h2>
+            <p class="text-xs sm:text-sm text-amber-100/80 mb-5">
+                Přejeď prstem nebo klepni na všechny 4 zlaté struny, ať zazní jejich tón.
+            </p>
+
+            <!-- 4 zlaté struny kytary / houslí -->
+            <div id="stringsBox" class="space-y-3.5 mb-5">
+                <button type="button" onpointerenter="pluckString(0, this, event)" onclick="pluckString(0, this, event)"
+                    class="w-full py-3.5 px-4 rounded-2xl bg-black/30 border border-amber-300/20 hover:border-amber-300/50 flex flex-col items-center gap-2 cursor-pointer transition">
+                    <span id="stringWord0" class="text-xs uppercase tracking-[0.25em] text-amber-200/45 font-bold transition-all">• • • •</span>
+                    <div class="string-line w-full h-[3px] rounded-full bg-gradient-to-r from-amber-600 via-amber-300 to-amber-600 shadow-[0_0_10px_rgba(251,191,36,0.5)]"></div>
+                </button>
+
+                <button type="button" onpointerenter="pluckString(1, this, event)" onclick="pluckString(1, this, event)"
+                    class="w-full py-3.5 px-4 rounded-2xl bg-black/30 border border-amber-300/20 hover:border-amber-300/50 flex flex-col items-center gap-2 cursor-pointer transition">
+                    <span id="stringWord1" class="text-xs uppercase tracking-[0.25em] text-amber-200/45 font-bold transition-all">• • • •</span>
+                    <div class="string-line w-full h-[3px] rounded-full bg-gradient-to-r from-amber-600 via-amber-300 to-amber-600 shadow-[0_0_10px_rgba(251,191,36,0.5)]"></div>
+                </button>
+
+                <button type="button" onpointerenter="pluckString(2, this, event)" onclick="pluckString(2, this, event)"
+                    class="w-full py-3.5 px-4 rounded-2xl bg-black/30 border border-amber-300/20 hover:border-amber-300/50 flex flex-col items-center gap-2 cursor-pointer transition">
+                    <span id="stringWord2" class="text-xs uppercase tracking-[0.25em] text-amber-200/45 font-bold transition-all">• • • •</span>
+                    <div class="string-line w-full h-[3px] rounded-full bg-gradient-to-r from-amber-600 via-amber-300 to-amber-600 shadow-[0_0_10px_rgba(251,191,36,0.5)]"></div>
+                </button>
+
+                <button type="button" onpointerenter="pluckString(3, this, event)" onclick="pluckString(3, this, event)"
+                    class="w-full py-3.5 px-4 rounded-2xl bg-black/30 border border-amber-300/20 hover:border-amber-300/50 flex flex-col items-center gap-2 cursor-pointer transition">
+                    <span id="stringWord3" class="text-xs uppercase tracking-[0.25em] text-amber-200/45 font-bold transition-all">• • • •</span>
+                    <div class="string-line w-full h-[3px] rounded-full bg-gradient-to-r from-amber-600 via-amber-300 to-amber-600 shadow-[0_0_10px_rgba(251,191,36,0.5)]"></div>
+                </button>
+            </div>
+
+            <!-- Odemčený vzkaz po rozezvučení všech 4 strun -->
+            <div id="step3Reveal" class="hidden rounded-2xl bg-black/30 border border-amber-300/30 p-5 anim-enter">
+                <p class="font-serif-title text-xl sm:text-2xl italic text-amber-100 leading-relaxed">
+                    „Některé melodie v člověku zůstanou napořád, a ty jsi byla ta nejkrásnější z nich.“
+                </p>
+                <button type="button" onclick="goStep(4)"
+                    class="gold-btn mt-5 w-full py-3.5 rounded-2xl font-bold text-sm sm:text-base cursor-pointer">
+                    Otevřít finální vzkaz ✨
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. ZÁVĚREČNÉ FINÁLE: OD SRDCE K SRDCI -->
+        <section id="screenFinal" class="hidden velvet-card rounded-3xl p-6 sm:p-8 anim-enter max-h-[84dvh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-xs uppercase tracking-[0.22em] text-amber-300 font-semibold">Od srdce k srdci ✨</span>
+                <span class="text-xl">🌹</span>
+            </div>
+
+            <h2 class="font-serif-title text-3xl sm:text-4xl font-bold text-amber-50 leading-tight mb-4">
+                Te kamav, přeju ti jen to nejlepší.
+            </h2>
+
+            <div class="rounded-2xl bg-black/30 border-l-4 border-amber-400 p-4 sm:p-5 mb-6">
+                <p class="font-serif-title text-xl sm:text-2xl text-amber-50/95 leading-relaxed">
+                    „Nechci tě do ničeho tlačit ani slibovat vzdušné zámky. Jen chci, abys věděla, že si tě hluboce vážím, přeju ti všechno štěstí světa, a kdyby někdy nastala chvíle zajít jen tak v klidu na horkou čokoládu a zasmát se jako dřív, budu za to moc rád. Te kamav, mám tě rád a přeju ti jen to nejlepší.“
+                </p>
+            </div>
+
+            <p class="text-xs sm:text-sm text-amber-100/80 mb-3">
+                Pokud mi budeš chtít odpovědět, vyber si klidně jednu z možností, nebo nemusíš psát vůbec, respektuju tvůj klid:
+            </p>
+
+            <div class="space-y-2.5 mb-5">
+                <button type="button" onclick="selectFinalReply(0, this)"
+                    class="reply-card w-full rounded-2xl p-3.5 text-left cursor-pointer flex items-center gap-3">
+                    <span class="text-sm sm:text-base font-medium text-amber-50">🌹 Tohle mě fakt dostalo… Až bude dobrá chvíle, zajdeme v klidu na horkou čokoládu.</span>
+                </button>
+
+                <button type="button" onclick="selectFinalReply(1, this)"
+                    class="reply-card w-full rounded-2xl p-3.5 text-left cursor-pointer flex items-center gap-3">
+                    <span class="text-sm sm:text-base font-medium text-amber-50">✨ Děkuju od srdce, udělalo mi to velkou radost. Ozvu se, až budu mít čas.</span>
+                </button>
+
+                <button type="button" onclick="selectFinalReply(2, this)"
+                    class="reply-card w-full rounded-2xl p-3.5 text-left cursor-pointer flex items-center gap-3">
+                    <span class="text-sm sm:text-base font-medium text-amber-50">🌙 Vážím si toho a děkuju za krásná slova. Teď ještě potřebuju trochu klidu.</span>
+                </button>
+            </div>
+
+            <!-- Box pro zkopírování vybrané odpovědi -->
+            <div id="copyContainer" class="hidden rounded-2xl bg-black/40 border border-amber-300/30 p-4 anim-enter">
+                <p id="selectedReplyPreview" class="text-xs sm:text-sm text-amber-200 italic mb-3"></p>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <button type="button" onclick="copyReplyToClipboard()"
+                        class="gold-btn px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm cursor-pointer">
+                        📋 Zkopírovat odpověď
+                    </button>
+                    <span id="copyFeedbackMsg" class="text-xs text-emerald-300 font-semibold"></span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Jemný spodní podpis -->
+    <footer class="relative z-20 text-center text-[11px] text-amber-200/45 pb-1">
+        S úctou, teplem a hudbou v srdci 🎻🌹
+    </footer>
+
+    <script>
+        // --- TEXTY A DATA HRY ---
+        const ROSE_FRAGMENTS = [
+            'Máš v sobě hrdost,',
+            'sílu i obrovskou dobrotu.',
+            'Mrzí mě chvíle, kdy jsem ti nedal tolik opory a klidu,',
+            'kolik si žena jako ty zaslouží.'
+        ];
+
+        const STRING_WORDS = ['Úcta', 'Vděčnost', 'Upřímnost', 'Štěstí'];
+
+        // Tóny z harmonie e-moll (E3, G3, B3, E4)
+        const STRING_FREQS = [164.81, 196.00, 246.94, 329.63];
+
+        const FINAL_REPLIES = [
+            '🌹 Tohle mě fakt dostalo… Až bude dobrá chvíle, zajdeme v klidu na horkou čokoládu.',
+            '✨ Děkuju od srdce, udělalo mi to velkou radost. Ozvu se, až budu mít čas.',
+            '🌙 Vážím si toho a děkuju za krásná slova. Teď ještě potřebuju trochu klidu.'
+        ];
+
+        // --- STAV HRY ---
+        let fireStrikes = 0;
+        let collectedPetals = [false, false, false, false];
+        let pluckedStrings = [false, false, false, false];
+        let chosenReply = '';
+
+        // --- WEB AUDIO API: AKUSTICKÁ KYTARA A HOUSLOVÁ HARMONIE (e-moll / a-moll / H7 / e-moll) ---
+        let audioCtx = null;
+        let musicEnabled = true;
+        let melodyInterval = null;
+        let chordStep = 0;
+
+        // Postup akordů e-moll -> a-moll -> H7 -> e-moll
+        const PROGRESSION = [
+            { bass: 82.41, arp: [164.81, 196.00, 246.94, 329.63], violin: 659.25 }, // Em
+            { bass: 110.00, arp: [164.81, 220.00, 261.63, 329.63], violin: 587.33 }, // Am
+            { bass: 123.47, arp: [185.00, 220.00, 246.94, 311.13], violin: 622.25 }, // B7 (H7)
+            { bass: 82.41, arp: [164.81, 196.00, 246.94, 329.63], violin: 493.88 }  // Em
+        ];
+
+        function getAudioContext() {
+            if (!musicEnabled) return null;
+            if (!audioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new Ctx();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        // Hřejivý brnkavý tón kytary
+        function playGuitarPluck(freq, delaySec = 0, duration = 1.9, volume = 0.055) {
+            const ctx = getAudioContext();
+            if (!ctx) return;
+            try {
+                const t = ctx.currentTime + delaySec;
+                const osc = ctx.createOscillator();
+                const filter = ctx.createBiquadFilter();
+                const gain = ctx.createGain();
+
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, t);
+
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(1400, t);
+                filter.frequency.exponentialRampToValueAtTime(340, t + duration);
+
+                gain.gain.setValueAtTime(0.0001, t);
+                gain.gain.linearRampToValueAtTime(volume, t + 0.025);
+                gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc.start(t);
+                osc.stop(t + duration + 0.05);
+            } catch (_) {}
+        }
+
+        // Jemný zpěvný tón houslí s lehkým vibrátem
+        function playViolinNote(freq, delaySec = 0.4, duration = 2.6, volume = 0.022) {
+            const ctx = getAudioContext();
+            if (!ctx) return;
+            try {
+                const t = ctx.currentTime + delaySec;
+                const osc = ctx.createOscillator();
+                const lfo = ctx.createOscillator();
+                const lfoGain = ctx.createGain();
+                const filter = ctx.createBiquadFilter();
+                const gain = ctx.createGain();
+
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(freq, t);
+
+                // Vibráto
+                lfo.frequency.setValueAtTime(5.2, t);
+                lfoGain.gain.setValueAtTime(3.2, t);
+                lfo.connect(lfoGain);
+                lfoGain.connect(osc.frequency);
+
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(920, t);
+
+                gain.gain.setValueAtTime(0.0001, t);
+                gain.gain.linearRampToValueAtTime(volume, t + 0.45);
+                gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc.start(t);
+                lfo.start(t);
+                osc.stop(t + duration + 0.05);
+                lfo.stop(t + duration + 0.05);
+            } catch (_) {}
+        }
+
+        function playNextBar() {
+            if (!musicEnabled) return;
+            const bar = PROGRESSION[chordStep % PROGRESSION.length];
+            chordStep++;
+
+            playGuitarPluck(bar.bass, 0, 2.4, 0.06);
+            bar.arp.forEach((n, idx) => {
+                playGuitarPluck(n, 0.25 + idx * 0.28, 1.8, 0.036);
+            });
+            playViolinNote(bar.violin, 0.6, 2.8, 0.018);
+        }
+
+        function startAmbientMusic() {
+            if (!musicEnabled || melodyInterval) return;
+            playNextBar();
+            melodyInterval = setInterval(playNextBar, 3400);
+        }
+
+        function toggleMusic() {
+            musicEnabled = !musicEnabled;
+            document.getElementById('musicBtnText').textContent = musicEnabled
+                ? 'Melodie: zapnutá'
+                : 'Melodie: vypnutá';
+
+            if (musicEnabled) {
+                startAmbientMusic();
+            } else if (melodyInterval) {
+                clearInterval(melodyInterval);
+                melodyInterval = null;
+            }
+        }
+
+        // --- CANVAS EFEKTY: ZLATÉ JISKRY, LÍSTKY RŮŽÍ A OHŇOSTROJ ---
+        const fxCanvas = document.getElementById('fxCanvas');
+        const fxCtx = fxCanvas.getContext('2d');
+        let ambientParticles = [];
+        let burstParticles = [];
+
+        function resizeFxCanvas() {
+            fxCanvas.width = window.innerWidth;
+            fxCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeFxCanvas);
+        resizeFxCanvas();
+
+        // Inicializace jemných zlatých jisker a okvětních lístků na pozadí
+        for (let i = 0; i < 34; i++) {
+            const isRose = i % 3 === 0;
+            ambientParticles.push({
+                type: isRose ? 'rose' : 'spark',
+                x: Math.random() * fxCanvas.width,
+                y: Math.random() * fxCanvas.height,
+                size: isRose ? (6 + Math.random() * 6) : (1.5 + Math.random() * 2.5),
+                vx: (Math.random() - 0.5) * 0.55,
+                vy: isRose ? (0.35 + Math.random() * 0.55) : (-0.25 - Math.random() * 0.45),
+                rot: Math.random() * Math.PI * 2,
+                vRot: (Math.random() - 0.5) * 0.03,
+                alpha: 0.3 + Math.random() * 0.55
+            });
+        }
+
+        function spawnSparkBurst(x, y, count = 28, includeRoses = false) {
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 1.6 + Math.random() * 5.2;
+                const isRose = includeRoses && i % 4 === 0;
+                burstParticles.push({
+                    type: isRose ? 'rose' : 'spark',
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 1.2,
+                    gravity: isRose ? 0.05 : 0.09,
+                    size: isRose ? (7 + Math.random() * 5) : (2 + Math.random() * 3),
+                    life: 1,
+                    decay: 0.012 + Math.random() * 0.014,
+                    rot: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 0.08,
+                    color: i % 2 === 0 ? '#fbbf24' : '#fde68a'
+                });
+            }
+        }
+
+        function launchCelebrationFireworks() {
+            const w = fxCanvas.width;
+            const h = fxCanvas.height;
+            const spots = [
+                { x: w * 0.25, y: h * 0.28 },
+                { x: w * 0.75, y: h * 0.26 },
+                { x: w * 0.50, y: h * 0.22 },
+                { x: w * 0.32, y: h * 0.45 },
+                { x: w * 0.68, y: h * 0.42 }
+            ];
+            spots.forEach((pt, idx) => {
+                setTimeout(() => {
+                    spawnSparkBurst(pt.x, pt.y, 38, true);
+                }, idx * 360);
+            });
+        }
+
+        function renderFxLoop() {
+            fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+
+            // Pozadí: vznášející se jiskry a okvětní lístky rudých růží
+            ambientParticles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rot += p.vRot;
+
+                if (p.y < -20) p.y = fxCanvas.height + 20;
+                if (p.y > fxCanvas.height + 20) p.y = -20;
+                if (p.x < -20) p.x = fxCanvas.width + 20;
+                if (p.x > fxCanvas.width + 20) p.x = -20;
+
+                fxCtx.save();
+                fxCtx.globalAlpha = p.alpha;
+                fxCtx.translate(p.x, p.y);
+                fxCtx.rotate(p.rot);
+
+                if (p.type === 'rose') {
+                    fxCtx.fillStyle = '#e11d48';
+                    fxCtx.beginPath();
+                    fxCtx.ellipse(0, 0, p.size, p.size * 0.62, 0, 0, Math.PI * 2);
+                    fxCtx.fill();
+                } else {
+                    fxCtx.fillStyle = '#fbbf24';
+                    fxCtx.shadowColor = '#f59e0b';
+                    fxCtx.shadowBlur = 8;
+                    fxCtx.beginPath();
+                    fxCtx.arc(0, 0, p.size, 0, Math.PI * 2);
+                    fxCtx.fill();
+                }
+                fxCtx.restore();
+            });
+
+            // Pršky jisker při interakcích
+            for (let i = burstParticles.length - 1; i >= 0; i--) {
+                const bp = burstParticles[i];
+                bp.x += bp.vx;
+                bp.y += bp.vy;
+                bp.vy += bp.gravity;
+                bp.rot += bp.vRot;
+                bp.life -= bp.decay;
+
+                if (bp.life <= 0) {
+                    burstParticles.splice(i, 1);
+                    continue;
+                }
+
+                fxCtx.save();
+                fxCtx.globalAlpha = Math.max(0, bp.life);
+                fxCtx.translate(bp.x, bp.y);
+                fxCtx.rotate(bp.rot);
+
+                if (bp.type === 'rose') {
+                    fxCtx.fillStyle = '#fb7185';
+                    fxCtx.beginPath();
+                    fxCtx.ellipse(0, 0, bp.size, bp.size * 0.65, 0, 0, Math.PI * 2);
+                    fxCtx.fill();
+                } else {
+                    fxCtx.fillStyle = bp.color;
+                    fxCtx.shadowColor = '#fbbf24';
+                    fxCtx.shadowBlur = 12;
+                    fxCtx.beginPath();
+                    fxCtx.arc(0, 0, bp.size, 0, Math.PI * 2);
+                    fxCtx.fill();
+                }
+                fxCtx.restore();
+            }
+
+            requestAnimationFrame(renderFxLoop);
+        }
+        renderFxLoop();
+
+        // --- NAVIGACE MEZI KROKY ---
+        function startJourney() {
+            startAmbientMusic();
+            goStep(1);
+        }
+
+        function goStep(step) {
+            const allScreens = ['screenIntro', 'screenStep1', 'screenStep2', 'screenStep3', 'screenFinal'];
+            allScreens.forEach(id => document.getElementById(id).classList.add('hidden'));
+
+            const dots = document.querySelectorAll('[data-step-dot]');
+            dots.forEach(dot => {
+                const d = Number(dot.dataset.stepDot);
+                if (d <= step) {
+                    dot.className = 'w-4 h-2 rounded-full bg-amber-300 transition-all';
+                } else {
+                    dot.className = 'w-2 h-2 rounded-full bg-amber-300/30 transition-all';
+                }
+            });
+
+            if (step === 1) {
+                document.getElementById('navLabel').textContent = 'Krok 1 / 4';
+                document.getElementById('screenStep1').classList.remove('hidden');
+            } else if (step === 2) {
+                document.getElementById('navLabel').textContent = 'Krok 2 / 4';
+                document.getElementById('screenStep2').classList.remove('hidden');
+            } else if (step === 3) {
+                document.getElementById('navLabel').textContent = 'Krok 3 / 4';
+                document.getElementById('screenStep3').classList.remove('hidden');
+            } else if (step === 4) {
+                document.getElementById('navLabel').textContent = 'Od srdce';
+                document.getElementById('screenFinal').classList.remove('hidden');
+                launchCelebrationFireworks();
+                playGuitarPluck(164.81, 0, 2.5, 0.06);
+                playGuitarPluck(246.94, 0.15, 2.5, 0.05);
+                playGuitarPluck(329.63, 0.3, 2.8, 0.055);
+            }
+        }
+
+        // --- LOGIKA KROKU 1: OHEŇ VZPOMÍNEK ---
+        function strikeFire(e) {
+            startAmbientMusic();
+            if (fireStrikes >= 3) return;
+
+            fireStrikes++;
+            const rect = document.getElementById('fireCircleBtn').getBoundingClientRect();
+            const cx = e && e.clientX ? e.clientX : rect.left + rect.width / 2;
+            const cy = e && e.clientY ? e.clientY : rect.top + rect.height / 2;
+            spawnSparkBurst(cx, cy, 24, false);
+
+            // Hřejivý akord při křesnutí
+            const strikeNotes = [246.94, 329.63, 493.88];
+            playGuitarPluck(strikeNotes[fireStrikes - 1], 0, 1.8, 0.07);
+
+            const flames = document.getElementById('fireFlamesGroup');
+            const glow = document.getElementById('fireGlow');
+            const scales = [0.72, 0.9, 1.08];
+            const opacities = [0.65, 0.88, 1];
+
+            flames.style.opacity = opacities[fireStrikes - 1];
+            flames.style.transform = `scale(${scales[fireStrikes - 1]})`;
+            glow.setAttribute('fill', `rgba(251, 191, 36, ${0.18 + fireStrikes * 0.12})`);
+
+            document.getElementById('fireCounterBadge').textContent = `Křesnutí: ${fireStrikes} / 3 🔥`;
+
+            if (fireStrikes === 3) {
+                document.getElementById('fireHint').textContent = 'Oheň vzpomínek krásně hoří ✨';
+                document.getElementById('step1Reveal').classList.remove('hidden');
+            }
+        }
+
+        // --- LOGIKA KROKU 2: SBÍRÁNÍ 4 LÍSTKŮ RŮŽE ---
+        function collectRosePetal(idx, btn, e) {
+            if (collectedPetals[idx]) return;
+            collectedPetals[idx] = true;
+
+            const rect = btn.getBoundingClientRect();
+            const cx = e && e.clientX ? e.clientX : rect.left + rect.width / 2;
+            const cy = e && e.clientY ? e.clientY : rect.top + rect.height / 2;
+            spawnSparkBurst(cx, cy, 30, true);
+
+            const notes = [329.63, 392.00, 493.88, 659.25];
+            playGuitarPluck(notes[idx], 0, 2.0, 0.065);
+
+            btn.style.transform = 'scale(1.5)';
+            btn.style.opacity = '0';
+            btn.style.pointerEvents = 'none';
+            setTimeout(() => btn.remove(), 350);
+
+            const count = collectedPetals.filter(Boolean).length;
+            document.getElementById('petalCountLabel').textContent = `Posbíráno: ${count} / 4 🌹`;
+
+            // Postupné skládání věty podle posbíraných lístků
+            const revealedParts = ROSE_FRAGMENTS.filter((_, i) => collectedPetals[i]);
+            document.getElementById('roseSentenceText').textContent = `„${revealedParts.join(' ')}“`;
+
+            if (count === 4) {
+                document.getElementById('roseSentenceText').textContent = `„${ROSE_FRAGMENTS.join(' ')}“`;
+                document.getElementById('btnStep2Continue').classList.remove('hidden');
+            }
+        }
+
+        // --- LOGIKA KROKU 3: 4 ZLATÉ STRUNY SRDCE ---
+        function pluckString(idx, btn, e) {
+            const line = btn.querySelector('.string-line');
+            line.classList.remove('string-vibrating');
+            void line.offsetWidth;
+            line.classList.add('string-vibrating');
+
+            playGuitarPluck(STRING_FREQS[idx], 0, 2.2, 0.075);
+
+            const rect = btn.getBoundingClientRect();
+            const cx = e && e.clientX ? e.clientX : rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            spawnSparkBurst(cx, cy, 14, false);
+
+            if (!pluckedStrings[idx]) {
+                pluckedStrings[idx] = true;
+                const wordEl = document.getElementById(`stringWord${idx}`);
+                wordEl.textContent = STRING_WORDS[idx];
+                wordEl.className = 'text-sm sm:text-base uppercase tracking-[0.28em] text-amber-300 font-bold transition-all';
+                btn.classList.add('border-amber-300/60', 'bg-amber-400/10');
+            }
+
+            if (pluckedStrings.every(Boolean)) {
+                document.getElementById('step3Reveal').classList.remove('hidden');
+            }
+        }
+
+        // --- LOGIKA ZÁVĚRU: VÝBĚR A KOPÍROVÁNÍ ODPOVĚDI ---
+        function selectFinalReply(idx, btn) {
+            document.querySelectorAll('.reply-card').forEach(el => el.classList.remove('selected'));
+            btn.classList.add('selected');
+
+            chosenReply = FINAL_REPLIES[idx];
+            document.getElementById('selectedReplyPreview').textContent = chosenReply;
+            document.getElementById('copyFeedbackMsg').textContent = '';
+            document.getElementById('copyContainer').classList.remove('hidden');
+            playGuitarPluck(493.88, 0, 1.6, 0.05);
+        }
+
+        function copyReplyToClipboard() {
+            if (!chosenReply) return;
+            const feedback = document.getElementById('copyFeedbackMsg');
+
+            const tempArea = document.createElement('textarea');
+            tempArea.value = chosenReply;
+            tempArea.style.position = 'fixed';
+            tempArea.style.opacity = '0';
+            document.body.appendChild(tempArea);
+            tempArea.select();
+
+            try {
+                document.execCommand('copy');
+                feedback.textContent = 'Zkopírováno do schránky ✨';
+            } catch (_) {
+                feedback.textContent = 'Zkopíruj text ručně výše';
+            }
+
+            document.body.removeChild(tempArea);
+        }
+    </script>
+</body>
+</html>
